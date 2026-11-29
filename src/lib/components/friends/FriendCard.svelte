@@ -10,7 +10,7 @@
   import Avatar from "#lib/components/ui/Avatar.svelte";
   import Button from "#lib/components/ui/Button.svelte";
   import { DURATION_MS } from "#lib/motion.js";
-  import type { Friend } from "#lib/schemas.js";
+  import type { Friend } from "#lib/schemas/friends.js";
   import { friends } from "#lib/state/friends.svelte.js";
 
   interface Props {

@@ -6,7 +6,7 @@
   import SettingRow from "#lib/components/account/SettingRow.svelte";
   import Switch from "#lib/components/ui/Switch.svelte";
   import { DURATION_MS } from "#lib/motion.js";
-  import type { AccountDetails } from "#lib/schemas.js";
+  import type { AccountDetails } from "#lib/schemas/account.js";
   import { logs } from "#lib/state/logs.svelte.js";
 
   interface Props {

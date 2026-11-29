@@ -1,5 +1,5 @@
 import { apiRequest } from "#lib/api/request.js";
-import { FriendList, FriendRequestResult, GiftResult, PlayerSearch } from "#lib/schemas.js";
+import { FriendList, FriendRequestResult, GiftResult, PlayerSearch } from "#lib/schemas/friends.js";
 
 export type FriendRelation = (typeof FriendRelation)[keyof typeof FriendRelation];
 

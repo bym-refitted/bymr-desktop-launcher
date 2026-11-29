@@ -7,7 +7,7 @@
   import LeaderboardTable from "#lib/components/leaderboards/LeaderboardTable.svelte";
   import WorldList from "#lib/components/leaderboards/WorldList.svelte";
   import Segmented from "#lib/components/ui/Segmented.svelte";
-  import type { LeaderboardEntry, World } from "#lib/schemas.js";
+  import type { LeaderboardEntry, World } from "#lib/schemas/worlds.js";
   import { logs } from "#lib/state/logs.svelte.js";
 
   const mapRooms = [

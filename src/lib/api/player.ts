@@ -1,5 +1,5 @@
 import { apiRequest } from "#lib/api/request.js";
-import { Account, AccountDetails, SettingsUpdate, UsernameChange, type Settings } from "#lib/schemas.js";
+import { Account, AccountDetails, SettingsUpdate, UsernameChange, type Settings } from "#lib/schemas/account.js";
 
 const TIMEOUT_MS = 5000;
 

@@ -7,7 +7,7 @@
   import AttackLogTable from "#lib/components/attack-logs/AttackLogTable.svelte";
   import SignInPrompt from "#lib/components/ui/SignInPrompt.svelte";
   import TabBar from "#lib/components/ui/TabBar.svelte";
-  import type { AttackLog } from "#lib/schemas.js";
+  import type { AttackLog } from "#lib/schemas/attack-logs.js";
   import { logs } from "#lib/state/logs.svelte.js";
   import { user } from "#lib/state/user.svelte.js";
 

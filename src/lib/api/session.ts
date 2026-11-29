@@ -1,7 +1,8 @@
 import { login, loginWithToken } from "#lib/api/auth.js";
 import { toErrorMessage } from "#lib/api/errors.js";
 import { getAccount, logout } from "#lib/api/player.js";
-import type { Credentials, SavedUser } from "#lib/schemas.js";
+import type { Credentials } from "#lib/schemas/auth.js";
+import type { SavedUser } from "#lib/schemas/session.js";
 import { build } from "#lib/state/build.svelte.js";
 import { logs } from "#lib/state/logs.svelte.js";
 import { session } from "#lib/state/session.svelte.js";

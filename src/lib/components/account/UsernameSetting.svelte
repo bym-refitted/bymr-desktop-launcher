@@ -10,7 +10,8 @@
   import Button from "#lib/components/ui/Button.svelte";
   import TextField from "#lib/components/ui/TextField.svelte";
   import { DURATION_MS } from "#lib/motion.js";
-  import { Username, type AccountDetails } from "#lib/schemas.js";
+  import { Username } from "#lib/schemas/auth.js";
+  import type { AccountDetails } from "#lib/schemas/account.js";
   import { logs } from "#lib/state/logs.svelte.js";
   import { user } from "#lib/state/user.svelte.js";
 

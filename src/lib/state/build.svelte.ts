@@ -1,5 +1,5 @@
 import { VITE_BASE_URL } from "$app/env/public";
-import { ServerUrl } from "#lib/schemas.js";
+import { ServerUrl } from "#lib/schemas/session.js";
 
 export const Build = {
   stable: "stable",

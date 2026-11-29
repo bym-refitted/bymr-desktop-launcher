@@ -11,7 +11,7 @@ import {
   GiftTarget,
 } from "#lib/api/friends.js";
 import { countOf } from "#lib/format.js";
-import type { Friend, FriendPlayer, FriendRequest, GiftResult, PlayerResult } from "#lib/schemas.js";
+import type { Friend, FriendPlayer, FriendRequest, GiftResult, PlayerResult } from "#lib/schemas/friends.js";
 import { logs } from "#lib/state/logs.svelte.js";
 
 const GIFT_COOLDOWN_SECONDS = 24 * 60 * 60;

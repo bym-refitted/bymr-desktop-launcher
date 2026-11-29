@@ -3,7 +3,7 @@
   import Users from "@lucide/svelte/icons/users";
   import Button from "#lib/components/ui/Button.svelte";
   import { rowIn } from "#lib/motion.js";
-  import type { World } from "#lib/schemas.js";
+  import type { World } from "#lib/schemas/worlds.js";
 
   interface Props {
     worlds: World[];

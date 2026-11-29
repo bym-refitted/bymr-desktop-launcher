@@ -1,5 +1,5 @@
 import { apiRequest } from "#lib/api/request.js";
-import { AttackLogs } from "#lib/schemas.js";
+import { AttackLogs } from "#lib/schemas/attack-logs.js";
 
 export const AttackLogFilter = {
   both: "both",

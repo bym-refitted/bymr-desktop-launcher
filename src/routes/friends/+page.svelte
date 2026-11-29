@@ -15,7 +15,7 @@
   import TabBar from "#lib/components/ui/TabBar.svelte";
   import { countOf } from "#lib/format.js";
   import { collapse } from "#lib/motion.js";
-  import type { Friend } from "#lib/schemas.js";
+  import type { Friend } from "#lib/schemas/friends.js";
   import { friends } from "#lib/state/friends.svelte.js";
   import { user } from "#lib/state/user.svelte.js";
 

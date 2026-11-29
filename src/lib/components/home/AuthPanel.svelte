@@ -15,7 +15,7 @@
   import Button from "#lib/components/ui/Button.svelte";
   import TabBar from "#lib/components/ui/TabBar.svelte";
   import TextField from "#lib/components/ui/TextField.svelte";
-  import { Credentials, Registration, ResetRequest } from "#lib/schemas.js";
+  import { Credentials, Registration, ResetRequest } from "#lib/schemas/auth.js";
   import { build } from "#lib/state/build.svelte.js";
   import { launch } from "#lib/state/launch.svelte.js";
   import { logs } from "#lib/state/logs.svelte.js";

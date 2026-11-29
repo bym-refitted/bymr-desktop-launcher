@@ -1,5 +1,5 @@
 import { VITE_BASE_URL } from "$app/env/public";
-import { SavedUser } from "#lib/schemas.js";
+import { SavedUser } from "#lib/schemas/session.js";
 import { build } from "#lib/state/build.svelte.js";
 
 const STORAGE_KEY = "user";

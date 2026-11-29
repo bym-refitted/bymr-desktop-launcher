@@ -6,7 +6,7 @@
   import Button from "#lib/components/ui/Button.svelte";
   import { timeAgo } from "#lib/format.js";
   import { rowIn } from "#lib/motion.js";
-  import type { AttackLog } from "#lib/schemas.js";
+  import type { AttackLog } from "#lib/schemas/attack-logs.js";
   import { user } from "#lib/state/user.svelte.js";
 
   interface Props {

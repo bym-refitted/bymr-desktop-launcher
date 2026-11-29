@@ -3,7 +3,7 @@
   import Clock from "@lucide/svelte/icons/clock";
   import MonitorCheck from "@lucide/svelte/icons/monitor-check";
   import Avatar from "#lib/components/ui/Avatar.svelte";
-  import type { AccountDetails } from "#lib/schemas.js";
+  import type { AccountDetails } from "#lib/schemas/account.js";
   import { user } from "#lib/state/user.svelte.js";
 
   interface Props {

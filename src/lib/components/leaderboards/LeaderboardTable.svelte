@@ -7,7 +7,7 @@
   import stronghold from "#lib/assets/art/stronghold.png";
   import Avatar from "#lib/components/ui/Avatar.svelte";
   import Button from "#lib/components/ui/Button.svelte";
-  import type { LeaderboardEntry } from "#lib/schemas.js";
+  import type { LeaderboardEntry } from "#lib/schemas/worlds.js";
   import { rowIn } from "#lib/motion.js";
   import { user } from "#lib/state/user.svelte.js";
 

@@ -1,5 +1,6 @@
 import { apiRequest } from "#lib/api/request.js";
-import { Languages, LoginResponse, type Credentials, type Registration } from "#lib/schemas.js";
+import { Languages } from "#lib/schemas/session.js";
+import { LoginResponse, type Credentials, type Registration } from "#lib/schemas/auth.js";
 
 const SESSION_TYPE = "launcher";
 

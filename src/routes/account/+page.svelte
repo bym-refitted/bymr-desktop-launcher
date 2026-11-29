@@ -13,7 +13,7 @@
   import UsernameSetting from "#lib/components/account/UsernameSetting.svelte";
   import Button from "#lib/components/ui/Button.svelte";
   import SignInPrompt from "#lib/components/ui/SignInPrompt.svelte";
-  import type { AccountDetails } from "#lib/schemas.js";
+  import type { AccountDetails } from "#lib/schemas/account.js";
   import { logs } from "#lib/state/logs.svelte.js";
   import { user } from "#lib/state/user.svelte.js";
 

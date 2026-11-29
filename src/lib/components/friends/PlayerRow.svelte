@@ -3,7 +3,7 @@
   import { fly } from "svelte/transition";
   import Avatar from "#lib/components/ui/Avatar.svelte";
   import { collapse, rowIn } from "#lib/motion.js";
-  import type { FriendPlayer } from "#lib/schemas.js";
+  import type { FriendPlayer } from "#lib/schemas/friends.js";
 
   interface Props {
     player: FriendPlayer;

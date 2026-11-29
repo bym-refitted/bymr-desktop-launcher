@@ -1,5 +1,5 @@
 import { apiRequest } from "#lib/api/request.js";
-import { Leaderboard, Worlds } from "#lib/schemas.js";
+import { Leaderboard, Worlds } from "#lib/schemas/worlds.js";
 
 export const MapRoom = {
   v2: "2",
