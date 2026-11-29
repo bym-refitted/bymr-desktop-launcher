@@ -56,7 +56,6 @@ class Friends {
   sending = $state(false);
   selecting = $state(false);
   selected = $state<number[]>([]);
-  fullPiles = $state<number[]>([]);
 
   onlineFirst = $derived(this.friends.toSorted((a, b) => Number(b.online) - Number(a.online)));
   onlineCount = $derived(this.friends.filter((friend) => friend.online).length);
@@ -74,24 +73,13 @@ class Friends {
   }
 
   /**
-   * Whether a friend's sack pile was full the last time a sack was sent their way.
-   * Only known after trying, and forgotten when the page loads again.
-   *
-   * @param {number} userId - The friend to check.
-   * @returns {boolean} True while their pile is known to be full.
-   */
-  hasFullPile(userId: number) {
-    return this.fullPiles.includes(userId);
-  }
-
-  /**
    * Whether a friend can be sent a mystery sack right now.
    *
    * @param {Friend} friend - The friend to check.
-   * @returns {boolean} True when they're off cooldown and their pile isn't known to be full.
+   * @returns {boolean} True when they're off cooldown and their sack pile isn't full.
    */
   canGift(friend: Friend) {
-    return offCooldown(friend) && !this.hasFullPile(friend.user_id);
+    return offCooldown(friend) && !friend.gift_pile_full;
   }
 
   /**
@@ -131,7 +119,6 @@ class Friends {
    * @returns {Promise<void>} Resolves once the list is shown or the request failed.
    */
   async load() {
-    this.fullPiles = [];
     this.selecting = false;
     this.selected = [];
     this.loading = true;
@@ -256,8 +243,8 @@ class Friends {
   }
 
   /**
-   * Sends sacks, then starts the cooldown of everyone sent one and remembers whose
-   * pile was full, so the cards settle before the list refreshes.
+   * Sends sacks, then starts the cooldown of everyone sent one and marks whose pile
+   * was full, so the cards settle before the list refreshes.
    *
    * @param {GiftTarget | number[]} recipients - GiftTarget.all, or the friends picked.
    * @param {string} failureMessage - What to log if it fails.
@@ -273,10 +260,15 @@ class Friends {
       result = await sendGifts(recipients);
 
       const sent = new Set(result.sent);
+      const full = new Set(result.skipped.full);
       const readyAt = Math.floor(Date.now() / 1000) + GIFT_COOLDOWN_SECONDS;
 
-      this.friends = this.friends.map((entry) => (sent.has(entry.user_id) ? { ...entry, gift_ready_at: readyAt } : entry));
-      this.fullPiles = [...new Set([...this.fullPiles, ...result.skipped.full])];
+      this.friends = this.friends.map((entry) => {
+        if (sent.has(entry.user_id)) return { ...entry, gift_ready_at: readyAt };
+        if (full.has(entry.user_id)) return { ...entry, gift_pile_full: true };
+
+        return entry;
+      });
     });
 
     this.sending = false;

@@ -10,10 +10,14 @@ export const FriendPlayer = z.object({
 });
 export type FriendPlayer = z.infer<typeof FriendPlayer>;
 
-/** An accepted friend, with when a mystery sack can next be sent to them, in epoch seconds */
+/**
+ * An accepted friend, with when a mystery sack can next be sent to them, in epoch seconds, and
+ * whether their pile of uncollected sacks is full. Older servers leave the pile out, so it defaults to not full
+ */
 export const Friend = FriendPlayer.extend({
   since: z.coerce.date().nullable(),
   gift_ready_at: z.number().nullable(),
+  gift_pile_full: z.boolean().default(false),
 });
 export type Friend = z.infer<typeof Friend>;
 

@@ -22,24 +22,30 @@
 
   const monthYear = new Intl.DateTimeFormat(undefined, { month: "short", year: "numeric" });
 
+  const COOLDOWN_MINUTES = 24 * 60;
+
   /**
-   * How long until another sack can be sent, for the cooldown label.
+   * How long until another sack can be sent, for the cooldown label. Capped at the daily cooldown,
+   * since the server's clock can run slightly ahead of this device's.
    *
    * @param {number | null} readyAt - When the cooldown ends, in epoch seconds.
-   * @returns {string} e.g. "45m" or "5h", or an empty string once a sack can be sent.
+   * @returns {string} e.g. "24h", "5h 12m" or "45m", or an empty string once a sack can be sent.
    */
   const readyIn = (readyAt: number | null) => {
     if (!readyAt) return "";
 
-    const minutes = Math.ceil((readyAt * 1000 - Date.now()) / 60_000);
+    const minutes = Math.min(Math.ceil((readyAt * 1000 - Date.now()) / 60_000), COOLDOWN_MINUTES);
 
     if (minutes <= 0) return "";
+    if (minutes < 60) return `${minutes}m`;
 
-    return minutes < 60 ? `${minutes}m` : `${Math.ceil(minutes / 60)}h`;
+    const hours = Math.floor(minutes / 60);
+    const rest = minutes % 60;
+
+    return rest ? `${hours}h ${rest}m` : `${hours}h`;
   };
 
   const cooldown = $derived(readyIn(friend.gift_ready_at));
-  const fullPile = $derived(friends.hasFullPile(friend.user_id));
   const busy = $derived(friends.isBusy(friend.user_id));
   const onlineRing = $derived(friend.online ? "ring-2 ring-success ring-offset-2 ring-offset-card" : "");
   const pickable = $derived(friends.selecting && friends.canGift(friend));
@@ -103,7 +109,7 @@
       <p class="flex h-8 items-center justify-center gap-1.5 text-[12.5px] text-muted-foreground" title="One mystery sack per friend each day" in:fade={{ duration: DURATION_MS }}>
         <Clock class="size-3.5" />Sack ready in {cooldown}
       </p>
-    {:else if fullPile}
+    {:else if friend.gift_pile_full}
       <p class="flex h-8 items-center justify-center gap-1.5 text-[12.5px] text-muted-foreground" title="They need to collect some sacks before they can take more" in:fade={{ duration: DURATION_MS }}>
         <PackageX class="size-3.5" />Sack pile full
       </p>
