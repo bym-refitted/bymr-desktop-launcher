@@ -3,12 +3,14 @@
   import { fade } from "svelte/transition";
   import CircleAlert from "@lucide/svelte/icons/circle-alert";
   import Gift from "@lucide/svelte/icons/gift";
+  import ListChecks from "@lucide/svelte/icons/list-checks";
   import Users from "@lucide/svelte/icons/users";
   import bandito from "#lib/assets/art/bandito.png";
   import FriendsList from "#lib/components/friends/FriendsList.svelte";
   import PlayerSearch from "#lib/components/friends/PlayerSearch.svelte";
   import RequestsList from "#lib/components/friends/RequestsList.svelte";
   import AlertDialog from "#lib/components/ui/AlertDialog.svelte";
+  import Button from "#lib/components/ui/Button.svelte";
   import SignInPrompt from "#lib/components/ui/SignInPrompt.svelte";
   import TabBar from "#lib/components/ui/TabBar.svelte";
   import { countOf } from "#lib/format.js";
@@ -52,10 +54,21 @@
     if (removing) friends.remove(removing);
   };
 
+  /**
+   * Leaves picking mode on Escape.
+   *
+   * @param {KeyboardEvent} event - The key pressed anywhere on the page.
+   */
+  const onWindowKey = (event: KeyboardEvent) => {
+    if (event.key === "Escape" && friends.selecting && !friends.sending) friends.toggleSelecting();
+  };
+
   onMount(() => {
     if (user.signedIn) friends.load();
   });
 </script>
+
+<svelte:window onkeydown={onWindowKey} />
 
 <div class="flex h-full flex-col">
   <header class="flex shrink-0 justify-between gap-6 border-b px-7 pt-6 pb-5">
@@ -80,16 +93,33 @@
   {:else}
     <div class="flex h-[46px] shrink-0 items-stretch justify-between border-b px-7">
       <TabBar options={tabs} bind:value={tab} class="h-full" />
-      {#if tab === FriendsTab.friends}
-        <span class="flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
-          <Gift class="size-4" />One mystery sack per friend each day
-        </span>
+      {#if tab === FriendsTab.friends && friends.friends.length > 0}
+        <div class="flex items-center gap-2" in:fade={{ duration: 150 }}>
+          {#if friends.selecting}
+            <span class="mr-1 text-[12.5px] text-muted-foreground">{countOf(friends.selected.length, "friend")} selected</span>
+            <Button variant="ghost" size="sm" disabled={friends.sending} onclick={() => friends.toggleSelecting()}>Cancel</Button>
+            <Button size="sm" disabled={friends.selected.length === 0 || friends.sending} onclick={() => friends.giftSelected()}>
+              <Gift />Send {countOf(friends.selected.length, "sack")}
+            </Button>
+          {:else}
+            <Button variant="ghost" size="sm" disabled={friends.sacksReady === 0 || friends.sending} onclick={() => friends.toggleSelecting()}>
+              <ListChecks />Select
+            </Button>
+            <Button size="sm" disabled={friends.sacksReady === 0 || friends.sending} title="One mystery sack per friend each day" onclick={() => friends.giftAll()}>
+              <Gift />Send to all ({friends.sacksReady})
+            </Button>
+          {/if}
+        </div>
       {/if}
     </div>
 
     {#if friends.error}
       <p class="flex shrink-0 items-center gap-2 border-b bg-destructive/10 px-7 py-2.5 text-[13px] text-destructive" role="alert" transition:collapse>
         <CircleAlert class="size-4 shrink-0" />{friends.error}
+      </p>
+    {:else if friends.notice}
+      <p class="flex shrink-0 items-center gap-2 border-b bg-primary/10 px-7 py-2.5 text-[13px] text-primary" role="status" transition:collapse>
+        <Gift class="size-4 shrink-0" />{friends.notice}
       </p>
     {/if}
 

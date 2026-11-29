@@ -196,3 +196,15 @@ export const PlayerSearch = z.object({ players: z.array(PlayerResult) });
 
 /** The answer to a friend request: pending, or accepted if they had already asked */
 export const FriendRequestResult = z.object({ status: z.string() });
+
+/** What a gift request did: who was sent a sack, and who was skipped and why */
+export const GiftResult = z.object({
+  sent: z.array(z.number()),
+  skipped: z.object({
+    not_friends: z.array(z.number()),
+    cooldown: z.array(z.number()),
+    full: z.array(z.number()),
+  }),
+});
+
+export type GiftResult = z.infer<typeof GiftResult>;

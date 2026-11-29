@@ -1,5 +1,11 @@
 import { apiRequest } from "#lib/api/request.js";
-import { FriendList, FriendRequestResult, PlayerSearch } from "#lib/schemas.js";
+import { FriendList, FriendRequestResult, GiftResult, PlayerSearch } from "#lib/schemas.js";
+
+export type FriendRelation = (typeof FriendRelation)[keyof typeof FriendRelation];
+
+export type GiftTarget = (typeof GiftTarget)[keyof typeof GiftTarget];
+
+export type FriendshipStatus = (typeof FriendshipStatus)[keyof typeof FriendshipStatus];
 
 export const FriendRelation = {
   none: "none",
@@ -8,14 +14,14 @@ export const FriendRelation = {
   friends: "friends",
 } as const;
 
-export type FriendRelation = (typeof FriendRelation)[keyof typeof FriendRelation];
-
 export const FriendshipStatus = {
   pending: "pending",
   accepted: "accepted",
 } as const;
 
-export type FriendshipStatus = (typeof FriendshipStatus)[keyof typeof FriendshipStatus];
+export const GiftTarget = {
+  all: "all",
+} as const;
 
 /**
  * Fetches the player's friends and the requests waiting on either side.
@@ -66,10 +72,13 @@ export const respondToRequest = (requestId: number, accept: boolean) =>
 export const removeFriend = (userid: number) => apiRequest("POST", "/friends/remove", { body: { userid } });
 
 /**
- * Sends a friend a mystery sack, which waits on their base until they next load it.
+ * Sends mystery sacks to every friend or to the ones picked. Each waits on their
+ * base until they next load it.
  *
- * @param {number} userid - The friend to gift.
- * @returns {Promise<unknown>} The server's acknowledgement, which callers can ignore.
- * @throws {ApiError | Error} When it's too soon since the last gift, their pile is full, or the request fails.
+ * @param {GiftTarget | number[]} recipients - GiftTarget.all for every friend, or the ids of the friends picked.
+ * @returns {Promise<GiftResult>} Who was sent a sack, and who was skipped because they're not a friend,
+ * were already sent one today, or have a full sack pile.
+ * @throws {ApiError | Error} When the request fails or the response isn't a gift result.
  */
-export const sendGift = (userid: number) => apiRequest("POST", "/gifts/send", { body: { userid } });
+export const sendGifts = async (recipients: GiftTarget | number[]) =>
+  GiftResult.parse(await apiRequest("POST", "/gifts/send", { body: { recipients } }));
