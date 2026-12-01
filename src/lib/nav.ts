@@ -17,8 +17,8 @@ export interface Page {
 
 export const pages: Page[] = [
   { href: "/", label: "Play", icon: Play },
-  { href: "/events", label: "Events", icon: CalendarDays },
   { href: "/pokies", label: "Pokies", icon: Gamepad2 },
+  { href: "/events", label: "Events", icon: CalendarDays },
   { href: "/leaderboards", label: "Leaderboards", icon: Trophy },
   { href: "/attack-logs", label: "Attack Logs", icon: Swords, signedIn: true },
   { href: "/friends", label: "Friends", icon: Users, signedIn: true },
