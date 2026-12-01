@@ -120,7 +120,7 @@
         <Button variant="outline" class="w-fit" onclick={load}>Try again</Button>
       </div>
     {:else}
-      <div class="grid gap-9 px-7 pt-6 pb-8" in:fade={{ duration: 150 }}>
+      <div class="grid grid-cols-1 gap-9 px-7 pt-6 pb-8" in:fade={{ duration: 150 }}>
         <section>
           <h2 class="mb-3.5 flex items-center gap-2 eyebrow">On now <span class="num">{onNow.length}</span></h2>
           {#if onNow.length > 0}
