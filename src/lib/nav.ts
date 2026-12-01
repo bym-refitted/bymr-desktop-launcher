@@ -1,4 +1,5 @@
 import type { LucideIcon } from "@lucide/svelte";
+import CalendarDays from "@lucide/svelte/icons/calendar-days";
 import Gamepad2 from "@lucide/svelte/icons/gamepad-2";
 import Play from "@lucide/svelte/icons/play";
 import Swords from "@lucide/svelte/icons/swords";
@@ -16,6 +17,7 @@ export interface Page {
 
 export const pages: Page[] = [
   { href: "/", label: "Play", icon: Play },
+  { href: "/events", label: "Events", icon: CalendarDays },
   { href: "/pokies", label: "Pokies", icon: Gamepad2 },
   { href: "/leaderboards", label: "Leaderboards", icon: Trophy },
   { href: "/attack-logs", label: "Attack Logs", icon: Swords, signedIn: true },
