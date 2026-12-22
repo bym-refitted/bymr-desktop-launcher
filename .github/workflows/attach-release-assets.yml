@@ -25,26 +25,44 @@ jobs:
       - name: Find the tag's commit
         run: echo "SHA=$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" >> "$GITHUB_ENV"
 
+      # A platform without a successful build for the tag is skipped with a warning, so the
+      # others still get attached. Re-run this workflow once it succeeds: --clobber below
+      # replaces the files already on the release, so nothing is duplicated.
       - name: Download each build's files for that commit
         run: |
           set -euo pipefail
-          mkdir -p assets
+          mkdir -p assets downloads
+          missing=()
 
           for workflow in build-windows.yml build-macos.yml build-linux.yml; do
             run_id=$(gh run list --workflow "$workflow" --status success --limit 50 \
               --json databaseId,headSha --jq "map(select(.headSha == \"$SHA\"))[0].databaseId")
 
             if [ -z "$run_id" ] || [ "$run_id" = "null" ]; then
-              echo "::error::No successful $workflow run found for $TAG ($SHA)"
-              exit 1
+              echo "::warning::No successful $workflow run found for $TAG ($SHA), skipping it"
+              missing+=("$workflow")
+              continue
             fi
 
             echo "$workflow -> run $run_id"
-            gh run download "$run_id" --dir "downloads/$workflow"
+            if ! gh run download "$run_id" --dir "downloads/$workflow"; then
+              echo "::warning::Could not download the files from $workflow run $run_id, skipping it"
+              rm -rf "downloads/$workflow"
+              missing+=("$workflow")
+            fi
           done
 
           find downloads -type f -exec mv {} assets/ \;
           ls -la assets
+
+          if [ -z "$(ls -A assets)" ]; then
+            echo "::error::No build files found for $TAG, nothing to attach"
+            exit 1
+          fi
+
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "Not attached yet (no successful build): ${missing[*]}. Re-run this workflow once they finish." >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Attach them to the release
         run: gh release upload "$TAG" assets/* --clobber
