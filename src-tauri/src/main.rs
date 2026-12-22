@@ -95,7 +95,7 @@ fn launch_game(
     };
 
     let mut swf_url = format!(
-        "http://{}{}.swf?language={}",
+        "https://{}{}.swf?language={}",
         SWFS_URL,
         swf_filename,
         language.to_lowercase()
